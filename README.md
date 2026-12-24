@@ -51,6 +51,17 @@ The two *Salmonella* scores come from different records. The XGBoost archive con
 
 Each cell gives the number of genomes and the percentage within the recorded class. At the 0.5 threshold, GraphSAGE missed 2 of 20 resistant *E. coli* records and 10 of 193 resistant *Salmonella* records. The difference between organisms cannot be attributed to the architecture alone.
 
+## Original evaluation code
+
+The following modules preserve the scoring and reporting functions from the original project pipelines. They operate on existing binary labels and prediction scores. The training and genomic feature discovery workflows are outside this release.
+
+| Source | Functions included |
+|---|---|
+| [XGBoost and GCN](analysis/xgboost_gcn_evaluation.py) | Classification metrics, bootstrap intervals, ROC and precision–recall plots, confusion matrix, calibration and report export |
+| [GraphSAGE](analysis/graphsage_evaluation.py) | Classification metrics, bootstrap intervals, held-out curves and validation loss plots |
+
+The tests use artificial labels and scores to exercise these functions. The aggregate study results cannot reconstruct the original probabilities or calibration curves. Keep prediction tables outside version control. The original XGBoost and GCN export function writes all columns from the supplied table to a local TSV.
+
 ## Evaluation notebooks
 
 These notebooks extract the original scoring functions from the study notebooks and apply them to the archived confusion counts. They reproduce the threshold metrics without raw data. They contain no model fitting or sequence analysis.
@@ -63,13 +74,13 @@ These notebooks extract the original scoring functions from the study notebooks 
 
 ## Reproduce the analysis
 
-Run these commands from the repository root. The count checks, CSV export and tests use only the Python standard library. The notebooks and figure generation require the packages listed in `requirements.txt`. The analysis was tested with Python 3.12.
+Run these commands from the repository root. The count checks and CSV export use the Python standard library. Install the evaluation, test and plotting dependencies listed in `requirements.txt`. The analysis was tested with Python 3.12.
 
 ```sh
 python analysis/check_aggregates.py
 python analysis/export_results.py
-python -m unittest discover -s tests -v
 python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
 python analysis/plot_figures.py
 ```
 

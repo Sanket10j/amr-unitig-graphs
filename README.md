@@ -75,11 +75,6 @@ python analysis/plot_figures.py
 
 The [results table](results/performance.csv) includes both pilots, confusion counts, average precision, AUROC and archived uncertainty intervals. The plotting script regenerates the [model schematic](Figures/representation.svg), [paired GCN comparison](Figures/paired_gcn.svg) and [GraphSAGE confusion matrices](Figures/graphsage_test.svg) in SVG, PDF and PNG formats. Open the notebooks in a Jupyter environment using the same dependencies. Run from the repository root or the notebooks directory. No data download is needed.
 
-## Scope and data availability
-
-The study team identified ciprofloxacin as the endpoint. The saved configurations leave the drug unspecified. Primary susceptibility records, interpretation criteria and the upstream accession list remain unverified. The results describe agreement with the supplied labels on random splits. Independent lineage and external validation remain open questions.
-
-The [aggregate records](analysis/aggregate_results.json) support verification of count-based measures. Recalculating AUROC, average precision or bootstrap limits independently would require the underlying prediction records. The repository contains no raw sequences or sample identifiers.
 
 ## Project context
 

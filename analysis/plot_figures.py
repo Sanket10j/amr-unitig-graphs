@@ -78,22 +78,27 @@ def paired():
     for s in [.75,.80,.85,.90,.95,1]:
         line(x(s),132,x(s),134,stone,.65);t(x(s),141,f'{s:.2f}',7,'normal',stone,'center')
     save(f,'paired_gcn')
-def stability():
-    f,ax,t,line,arr=canvas(165)
-    for ii,(y,name) in enumerate([(8,'Unanimous calls on test genomes'),(88,'Features shared by all three top-100 lists')]):
-        t(1,y,'AB'[ii]+'   '+name,8.45,'bold',ink)
-        for j,k in enumerate(['ec_s','sa_s']):
-            n=runs[k]['metrics']['n'] if ii==0 else 100
-            v=runs[k]['seed_unanimous_decisions'] if ii==0 else a['overlap'][k]['intersection_top100']
-            yy=y+18+18*j
-            ax.text(1,yy,('E. coli','Salmonella')[j],fontstyle='italic',va='center',fontsize=7.9)
-            ax.add_patch(Rectangle((54,yy-4.8),133,9.6,fc=light,ec='none'))
-            if v:ax.add_patch(Rectangle((54,yy-4.8),133*v/n,9.6,fc=blue if j==0 else stone,ec='none'))
-            else:line(54,yy-4.8,54,yy+4.8,ink,1.3)
-            t(241,yy,f'{v}/{n}',8.1,'bold',ink,'right')
-        for u in [0,.5,1]:
-            t(54+133*u,y+52,('%d%%'%(u*100)),7.1,'normal',stone,'center')
-    line(0,73,243,73,pale,.85)
-    t(1,156,'Attributions use validation records only.',7.8,'normal',stone)
-    save(f,'stability')
-if __name__=='__main__':schematic();paired();stability()
+
+def confusion():
+    """Plot row-normalized shading and absolute counts for the two test cohorts."""
+    fig, axes = plt.subplots(1, 2, figsize=(7.3, 3.3), layout="constrained")
+    for ax, key, name in zip(axes, ("ec_s", "sa_s"), ("E. coli", "Salmonella")):
+        m = runs[key]["metrics"]
+        counts = np.array([[m["tn"], m["fp"]], [m["fn"], m["tp"]]])
+        rates = counts / counts.sum(axis=1, keepdims=True)
+        ax.imshow(rates, cmap="Blues", vmin=0, vmax=1)
+        for (i, j), value in np.ndenumerate(counts):
+            ax.text(j, i, f"{value}\n{rates[i,j]:.1%}", ha="center", va="center",
+                    color="white" if rates[i,j] > .55 else ink, fontsize=12)
+        labels = ["Susceptible", "Resistant"]
+        ax.set_xticks([0, 1], labels)
+        ax.set_yticks([0, 1], labels)
+        ax.set(xlabel="Predicted label", ylabel="Recorded label")
+        ax.set_title(f"{name}  ({counts.sum()} test genomes)", fontsize=11)
+    save(fig, "graphsage_test")
+
+
+if __name__ == "__main__":
+    schematic()
+    paired()
+    confusion()

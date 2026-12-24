@@ -26,11 +26,10 @@ class StudyTests(unittest.TestCase):
         self.assertEqual((pair["both_correct"], pair["left_only"], pair["right_only"],
                           pair["both_wrong"]), (30, 4, 2, 4))
 
-    def test_distinct_denominators(self):
-        for key, expected in [("ec_s", (10, 40, 0)), ("sa_s", (385, 385, 20))]:
-            r = DATA["runs"][key]
-            self.assertEqual((r["seed_unanimous_decisions"], r["metrics"]["n"],
-                              DATA["overlap"][key]["intersection_top100"]), expected)
+    def test_graphsage_test_counts(self):
+        for key, expected in [("ec_s", (16, 4, 2, 18)), ("sa_s", (187, 5, 10, 183))]:
+            m = DATA["runs"][key]["metrics"]
+            self.assertEqual(tuple(m[x] for x in ("tn", "fp", "fn", "tp")), expected)
 
     def test_csv_matches_archive(self):
         with (ROOT / "results/performance.csv").open(encoding="utf8") as source:

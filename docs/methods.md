@@ -29,7 +29,7 @@ The genome identifier selects a presence profile. It does not enter the learned 
 
 Two residual GraphSAGE layers combine each node’s representation with the mean representation of its neighbours. Learned gates weight nodes within each graph region. Attention then weights the region summaries to form one genome representation. The classifier converts this representation into a probability.
 
-Integrated Gradients and region masking were evaluated after fitting. The former assigns contributions to a change in model score relative to a reference input. The latter measures sensitivity to a change in a region’s inputs. Neither establishes a causal effect. The repository reports aggregate agreement across fits.
+Integrated Gradients and region masking were evaluated after fitting. The former assigns contributions to a change in model score relative to a reference input. The latter measures sensitivity to a change in a region’s inputs. Neither establishes a causal effect.
 
 ## Paired evaluation
 
@@ -49,11 +49,11 @@ Scores use a threshold of 0.5, with ties positive. The main neural models averag
 | `ec_p` | Initial GraphSAGE pilot with all-negative classifications |
 | `ec_s`, `sa_s` | Main shared-graph studies |
 
-The JSON field `auprc` contains average precision. Undefined precision and Matthews correlation appear as null in JSON and empty cells in CSV. The GCN paired counts use Jaccard as the left model. Feature agreement measures three-way membership in a list of 100 features and ignores ordering.
+The JSON field `auprc` contains average precision. Undefined precision and Matthews correlation appear as null in JSON and empty cells in CSV. The GCN paired counts use Jaccard as the left model.
 
 ## Reconciliation and limitations
 
 - The revised poster prints 0.8980 for the Mash GCN AUROC. The saved scores yield 0.8975, which is used here.
 - The larger GraphSAGE archive retained an inconsistent species field. Its matrix fingerprint and aligned labels match the *Salmonella* XGBoost archive. Independent taxonomic confirmation remains pending.
 - In *Salmonella*, 167 of 385 test profiles matched a training profile on the retained features. Fourteen of the 15 errors were among the remaining 218 records. Equality on selected features does not prove that genomes are duplicates.
-- The graph models used different features and training budgets from XGBoost. Only the matched GCN comparison isolates the change in graph definition. Neither model performance nor attribution overlap confirms a biological mechanism.
+- The graph models used different features and training budgets from XGBoost. Only the matched GCN comparison isolates the change in graph definition. Model performance alone cannot confirm a biological mechanism.

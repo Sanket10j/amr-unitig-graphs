@@ -37,8 +37,6 @@ for key, run in runs.items():
     check(run["split"] == ("val" if key == "sa_xg" else "test"), key + " split")
     metrics = run["metrics"]
     check_scores(key, metrics)
-    for seed, scores in run["seed_metrics"].items():
-        check_scores(key + "/" + seed, scores)
     for field in ("n", "negative", "positive"):
         counts = run["counts"]
         check(counts["all"][field] == sum(counts[k][field] for k in ("train", "val", "test")), key + " counts")
@@ -54,7 +52,7 @@ for k, x in [("ec_j", a), ("ec_m", b)]:
     check(p["both_correct"] + x == runs[k]["metrics"]["correct"], k + " paired correctness")
 prob = min(1, 2 * sum(comb(n, i) for i in range(min(a, b) + 1)) / 2**n)
 check(isclose(prob, p["mcnemar_exact"]), "Conditional reference")
-s = data["overlap"]["sa_s"]
+s = data["profile_counts"]
 test = runs["sa_s"]["metrics"]
 check(s["exact_train_match_n"] + s["no_exact_train_match_n"] == test["n"], "Profile groups")
 check(s["exact_train_match_correct"] + s["no_exact_train_match_correct"] == test["correct"], "Profile accuracy")

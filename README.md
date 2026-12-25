@@ -89,4 +89,4 @@ The [results table](results/performance.csv) includes both pilots, confusion cou
 
 ## Project context
 
-This work forms part of *Bio-AI for One Health*, supported by the Department of Science and Technology, Government of Gujarat. The project poster for the AI for Biology Track at ACM CODS 2026 was titled *Machine Learning-Driven Prediction and Discovery of Antimicrobial Resistance Biomarkers in Bacterial Genomes*. The [study notes](docs/methods.md) explain the differences between the poster and the archived results.
+This work forms part of *Bio-AI for One Health*, supported by the Department of Science and Technology, Government of Gujarat. The project poster for the AI for Biology Track at ACM CODS 2026 was titled *Machine Learning-Driven Prediction and Discovery of Antimicrobial Resistance Biomarkers in Bacterial Genomes*.
